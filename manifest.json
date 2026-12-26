@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "GetTab",
+  "version": "1.0.0",
+  "description": "A customizable new tab page with live video wallpapers, a clock behind the scene, widgets, and an app dock. Created by Chatak Katkar.",
+  "author": "Chatak Katkar",
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "js/spotify-content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "favicon",
+    "geolocation",
+    "identity",
+    "declarativeNetRequestWithHostAccess",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  }
+}
